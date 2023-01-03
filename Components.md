@@ -74,4 +74,18 @@ Allows you to create `{% else %}` blocks
 
 #### Example
 
-``
+```astro
+<If expression="user.is_authenticated">
+  <h1>Hi, User!</h1>
+  <Else/>
+  <h1>Hi, Stranger!</h1>
+</If>
+```
+=>
+```django
+{% if user.is_authenticated %}
+  <h1>Hi, User!</h1>
+{% else %}
+  <h1>Hi, Stranger!</h1>
+{% endif %}
+```

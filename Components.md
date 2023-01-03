@@ -89,3 +89,65 @@ Allows you to create `{% else %}` blocks
   <h1>Hi, Stranger!</h1>
 {% endif %}
 ```
+
+### For 
+
+Allows you to loop through a list
+
+```astro
+<For itemName="user" sourceList="users">
+  <Variable expression="user"/>
+</For>
+```
+=>
+```django
+{% for user in users %}
+  {{ user }}
+{% endfor %}
+```
+
+### Load
+
+Allows you to load custom template tag libraries
+
+#### Example
+
+```astro
+<Load tagLibraryName="cool_library"/>
+```
+=>
+```django
+{% load "cool_library" %}
+```
+
+### Block
+
+Allows for template extension and inheritance via the block system
+
+#### Example
+
+```astro
+<Block blockName="footer">
+ <p>Cool site (idk these examples are hard to write)</p>
+</Block>
+```
+=>
+```django
+{% block "footer" %}
+  <p>Cool site</p>
+{% endblock %}
+```
+
+### Url
+
+Allows you to insert a url to another page with args
+
+#### Examples
+
+```astro
+<Url name="profile" args={{id: "user.id"}}/>
+```
+=>
+```django
+{% url "profile" user.id %}
+```
